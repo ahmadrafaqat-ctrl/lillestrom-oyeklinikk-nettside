@@ -5,15 +5,15 @@
   function setHead() { document.documentElement.style.setProperty("--head-h", head.offsetHeight + "px"); }
   setHead();
   if (window.ResizeObserver) new ResizeObserver(setHead).observe(head); else window.addEventListener("resize", setHead);
-  // Midlertidig stengt-melding: skjul fra og med tirsdag 24. november 2026, norsk tid
+  // Midlertidig stengt-melding: skjul fra og med mandag 4. januar 2027, norsk tid
   var stengt = document.getElementById("stengt-melding");
-  if (stengt && Date.now() >= Date.parse("2026-11-24T00:00:00+01:00")) stengt.hidden = true;
+  if (stengt && Date.now() >= Date.parse("2027-01-04T00:00:00+01:00")) stengt.hidden = true;
 
   // Telefontid (Europe/Oslo). Minutter fra midnatt.
   var SLOTS = { 1: [[510, 570], [840, 870]], 2: [[510, 570], [840, 870]], 3: [[510, 570], [840, 870]], 4: [[510, 570], [840, 870]], 5: [[510, 570]] };
   // Dager klinikken er stengt i tillegg til helligdagene (norsk dato, ÅÅÅÅ-MM-DD).
   // Legg inn datoen her når klinikken stenger en dag, og ta bort gamle datoer.
-  var STENGT = ["2026-11-20", "2026-11-23"];
+  var STENGT = ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31"];
   var DAYS = ["søndag", "mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag"];
   var MONTHS = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"];
   var WD = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
